@@ -23,6 +23,8 @@ Port 22 is OPEN (SSH) - Banner: SSH-2.0-OpenSSH_4.7p1
 
 I tested it against Metasploitable 2 on a VirtualBox host-only network, scanning from Kali. It found 12 open ports, the same ones Nmap showed. The banners were enough to spot old versions like vsFTPd 2.3.4 and OpenSSH 4.7p1.
 
+I only tested it on this one target, so I can't say how it behaves on other systems.
+
 ## Limits
 
 It only does TCP. It starts one thread per port, so it isn't suited to big port ranges, and it only saves the first line of each banner. Next I'd like to add UDP scanning, CVE matching for banners, JSON export and a thread pool.
